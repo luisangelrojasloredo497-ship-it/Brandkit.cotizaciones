@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>BrandKit | Cotización</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header>
+        <div class="brand-logo">
+    <img src="logo-brandkit.jpeg" alt="Logo BrandKit">
+</div>
+
+        <nav>
+            <a>Inicio</a>
+            <a>Kits</a>
+            <a>Proceso</a>
+            <a>Contacto</a>
+        </nav>
+    </header>
+
+   <main id="cotizacion">
+
+        <section>
+
+            <h1>Vista previa del producto</h1>
+
+            <p>
+                Personaliza tu merch y visualiza cómo se verá tu marca.
+            </p>
+
+            <h2>Playera personalizada</h2>
+
+            <img src="playera.jpg.png" alt="Playera personalizada">
+
+        </section>
+
+        <section>
+
+           <div class="quote-header">
+
+    <div>
+
+        <p class="quote-label" onclick="mostrarEditorCliente()">
+    Cotización para
+</p>
+
+<h1 id="nombre-cliente" onclick="mostrarEditorCliente()">
+     Shark SLP
+</h1>
+
+<input
+    type="text"
+    id="input-cliente"
+    placeholder="Escribe el nombre del cliente"
+    oninput="cambiarCliente()"
+
+>
+
+    </div>
+
+    <div class="quote-info">
+
+        <span class="quote-id">
+            BK-2506
+        </span>
+
+        <p id="fecha-cotizacion">
+    Fecha
+</p>
+
+    </div>
+
+</div>
+
+           <div class="paquete-card">
+
+    <div class="paquete-header">
+
+    <div>
+        <p class="paquete-label">
+            Paquete seleccionado
+        </p>
+
+        <h2 id="nombre-kit">Kit Premium</h2>
+    </div>
+
+    <button class="cambiar-kit" onclick="cambiarKit()">
+        Cambiar kit
+    </button>
+
+</div>
+
+    <ul class="check-list">
+        <li>30 playeras Dry Fit personalizadas</li>
+        <li>10 termos premium 750ml</li>
+        <li>2 hoodies premium</li>
+        <li>1 tote bag personalizada</li>
+        <li>Diseño de identidad incluido</li>
+    </ul>
+
+</div>
+
+<table class="productos-tabla">
+
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>Playera Dry Fit</td>
+            <td>30</td>
+            <td>$150 MXN</td>
+            <td><strong>$4,500 MXN</strong></td>
+        </tr>
+
+        <tr>
+            <td>Termo Premium 750ml</td>
+            <td>10</td>
+            <td>$250 MXN</td>
+            <td><strong>$2,500 MXN</strong></td>
+        </tr>
+
+        <tr>
+            <td>Hoodie Premium</td>
+            <td>2</td>
+            <td>$550 MXN</td>
+            <td><strong>$1,100 MXN</strong></td>
+        </tr>
+
+        <tr>
+            <td>Tote Bag</td>
+            <td>1</td>
+            <td>$150 MXN</td>
+            <td><strong>$150 MXN</strong></td>
+        </tr>
+
+        <tr>
+            <td>Diseño e identidad</td>
+            <td>1</td>
+            <td>$700 MXN</td>
+            <td><strong>$700 MXN</strong></td>
+        </tr>
+    </tbody>
+
+</table>
+
+<div class="resumen-card">
+
+    <h3>Resumen</h3>
+
+    <p>
+        <strong>Subtotal:</strong>
+        <span id="subtotal">$8,950 MXN</span>
+    </p>
+
+    <p>
+        <strong>IVA:</strong>
+        <span id="iva">$1,432 MXN</span>
+    </p>
+
+    <p class="total">
+        <strong>Total:</strong>
+        <span id="total">$10,382 MXN</span>
+    </p>
+
+</div>
+
+<div class="info-grid">
+
+    <div class="info-box">
+
+        <h3>🚚 Tiempo de entrega</h3>
+
+        <strong>10 días hábiles</strong>
+
+        <p>
+            A partir de la aprobación del diseño y
+            confirmación del anticipo.
+        </p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h3>💳 Anticipo requerido</h3>
+
+        <strong>50% para iniciar producción</strong>
+
+        <p>
+            El restante se liquida contra entrega
+            del pedido terminado.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="action-buttons">
+
+   <button class="pdf-button" onclick="window.print()">
+    Descargar PDF
+</button>
+
+    <a id="whatsapp-link" class="whatsapp-button" href="https://wa.me/524442647377" target="_blank">
+        Aceptar cotización por WhatsApp
+    </a>
+
+</div>
+
+                </section>
+
+    </main>
+
+<script>
+    let kitActual = 0;
+    let clienteActual = "Gimnasio Shark SLP";
+
+    const kits = [
+        {
+            nombre: "Kit Premium",
+            productos: [
+                { nombre: "Playera Dry Fit", cantidad: 30, precio: 150 },
+                { nombre: "Termo Premium 750ml", cantidad: 10, precio: 250 },
+                { nombre: "Hoodie Premium", cantidad: 2, precio: 550 },
+                { nombre: "Tote Bag", cantidad: 1, precio: 150 },
+                { nombre: "Diseño e identidad", cantidad: 1, precio: 700 }
+            ]
+        },
+        {
+            nombre: "Kit Starter",
+            productos: [
+                { nombre: "Playera personalizada", cantidad: 15, precio: 140 },
+                { nombre: "Termo personalizado", cantidad: 5, precio: 230 },
+                { nombre: "Diseño básico", cantidad: 1, precio: 400 }
+            ]
+        },
+        {
+            nombre: "Kit Empresarial",
+            productos: [
+                { nombre: "Playera corporativa", cantidad: 50, precio: 130 },
+                { nombre: "Termo corporativo", cantidad: 25, precio: 220 },
+                { nombre: "Hoodie corporativa", cantidad: 10, precio: 500 },
+                { nombre: "Manual visual básico", cantidad: 1, precio: 1200 }
+            ]
+        }
+    ];
+
+    function formatoMXN(numero){
+        return "$" + numero.toLocaleString("es-MX") + " MXN";
+    }
+
+    function actualizarCotizacion(){
+        const kit = kits[kitActual];
+
+        document.getElementById("nombre-kit").textContent = kit.nombre;
+
+        const lista = document.querySelector(".check-list");
+        lista.innerHTML = "";
+
+        const tabla = document.querySelector(".productos-tabla tbody");
+        tabla.innerHTML = "";
+
+        let subtotal = 0;
+
+        kit.productos.forEach(function(producto){
+            const productoSubtotal = producto.cantidad * producto.precio;
+            subtotal = subtotal + productoSubtotal;
+
+            lista.innerHTML += `
+                <li>${producto.cantidad} ${producto.nombre}</li>
+            `;
+
+            tabla.innerHTML += `
+                <tr>
+                    <td>${producto.nombre}</td>
+                    <td>${producto.cantidad}</td>
+                    <td>${formatoMXN(producto.precio)}</td>
+                    <td><strong>${formatoMXN(productoSubtotal)}</strong></td>
+                </tr>
+            `;
+        });
+
+        const iva = Math.round(subtotal * 0.16);
+        const total = subtotal + iva;
+
+        document.getElementById("subtotal").textContent = formatoMXN(subtotal);
+        document.getElementById("iva").textContent = formatoMXN(iva);
+        document.getElementById("total").textContent = formatoMXN(total);
+
+       const mensaje = `Hola BrandKit, quiero aceptar la cotización BK-2506 del ${kit.nombre} para ${clienteActual} por ${formatoMXN(total)}.`;
+
+        document.getElementById("whatsapp-link").href =
+            "https://wa.me/524442647377?text=" + encodeURIComponent(mensaje);
+    }
+    function mostrarEditorCliente(){
+
+    const input = document.getElementById("input-cliente");
+
+    if(input.style.display === "block"){
+        input.style.display = "none";
+    }
+    else{
+        input.style.display = "block";
+        input.focus();
+    }
+
+}
+    function cambiarCliente(){
+    const inputCliente = document.getElementById("input-cliente");
+
+    clienteActual = inputCliente.value;
+
+    if(clienteActual.trim() === ""){
+        clienteActual = "Gimnasio Shark SLP";
+    }
+
+    document.getElementById("nombre-cliente").textContent = clienteActual;
+
+    actualizarCotizacion();
+}
+
+    function cambiarKit(){
+        kitActual = kitActual + 1;
+
+        if(kitActual >= kits.length){
+            kitActual = 0;
+        }
+
+        
+        actualizarCotizacion();
+    }
+const fecha = new Date();
+
+const opcionesFecha = {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+};
+
+document.getElementById("fecha-cotizacion").textContent =
+    fecha.toLocaleDateString("es-MX", opcionesFecha);
+
+    actualizarCotizacion();
+</script>
+</body>
+
+</html>
